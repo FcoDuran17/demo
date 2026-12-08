@@ -1,0 +1,68 @@
+Ficha de propuesta
+Integrantes:
+● Francisco Duran
+● Martin
+
+Nombre del negocio y descripción:
+Lavandería Exprés CleanUp es una lavandería de barrio que recibe pedidos de lavado
+normal y lavado en seco de clientes particulares. Hoy registra los encargos en talonarios de
+papel, lo que provoca extravíos de prendas, códigos repetidos y errores en el cobro.
+Necesita una aplicación de escritorio para registrar los pedidos por cliente, actualizar su
+estado de avance y calcular automáticamente el valor a pagar por cada uno.
+
+Elemento principal, datos comunes y tipos (C1):
+El elemento principal es el pedido de lavado (clase abstracta PedidoLavado).
+● Datos comunes:
+○ Código (formato PED-0000, ver C5).
+○ Fecha de ingreso (fecha válida, no posterior a la fecha actual).
+○ Cantidad de prendas (entero entre 1 y 30).
+○ Estado (lista cerrada, ver C6).
+○ Cliente asociado.
+● Tipo 1, Lavado normal (LavadoNormal):
+○ Peso en kilogramos (decimal entre 1,0 y 25,0).
+○ Tipo de secado (lista cerrada: Aire libre, Secadora).
+● Tipo 2, Lavado en seco (LavadoSeco):
+○ Categoría de prenda principal (lista cerrada: Traje, Abrigo, Chaqueta).
+○ Tratamiento antimanchas (lista cerrada: Sí, No).
+Valor calculado y regla de cálculo de cada tipo (C2):
+Valor total a pagar del pedido.
+● Lavado normal: $2.000 × peso en kg, más $1.500 fijos si el secado es Secadora.
+● Lavado en seco: $6.000 × cantidad de prendas, más $3.000 fijos si lleva
+tratamiento antimanchas.
+
+Comportamiento común y tipos que lo comparten (C3):
+
+Interfaz Priorizable, con el método esUrgente() (retorna verdadero o falso), que
+identifica los pedidos que requieren atención prioritaria en el taller. La implementan ambos
+tipos, cada uno con su propia condición:
+● Lavado normal: urgente si el peso supera 15 kg y el secado es Secadora.
+● Lavado en seco: urgente si la prenda principal es Traje y lleva tratamiento
+antimanchas.
+
+Entidad relacionada y sus datos (C4):
+Clase Cliente, con:
+
+● RUT (obligatorio, sin puntos y con guion, formato 12345678-9, con validación de
+dígito verificador).
+
+● Nombre completo (obligatorio).
+
+● Teléfono (9 dígitos numéricos).
+
+Un cliente puede tener varios pedidos asociados.
+
+Identificador único (C5):
+● Formato: prefijo PED- seguido de 4 dígitos numéricos. No se repite y no puede
+modificarse una vez registrado.
+● Ejemplos válidos: PED-0101 y PED-4520.
+
+Valores del estado, en orden (C6):
+Recibido → En proceso → Listo → Entregado. Todo pedido se registra en el estado
+Recibido.
+
+Para las variantes:
+● Límite por entidad relacionada (R2): como máximo 5 pedidos por cliente, contando
+todos sus pedidos.
+
+● Capacidad máxima por tipo (R3): como máximo 10 pedidos de Lavado normal y 6
+de Lavado en seco, sin contar los que están en estado Entregado.
